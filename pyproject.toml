@@ -1,0 +1,35 @@
+[project]
+name = "stepmania-autochart"
+version = "0.1.0"
+description = "Turn one audio file into five four-panel StepMania charts."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "librosa>=1.0,<2",
+    "msdparser>=2,<3",
+    "numba>=0.65,<1",
+    "numpy>=2,<3",
+    "soundfile>=0.13,<1",
+]
+
+[project.scripts]
+autochart = "autochart.make:main"
+
+[dependency-groups]
+dev = ["ruff>=0.12,<1"]
+train = ["scikit-learn==1.9.1"]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "autochart"
+module-root = ""
+source-include = ["tests/**", "scripts/**", "uv.lock"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM"]
